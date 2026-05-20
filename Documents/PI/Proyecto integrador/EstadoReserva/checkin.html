@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Check-in | A Volar Airline</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style_checkin.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">
+            <img src="logo.png" alt="Logo A Volar" class="logo-img">
+            <span class="airline-name">A Volar Airline</span>
+        </div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="../index/index.html">Inicio</a></li>
+                <li><a href="../Ofertas/ofertas.html">Ofertas</a></li>
+                <li><a href="estado_reserva.html">Mis Reservas</a></li>
+                <li><a href="../Paquetes/paquetes.html">Paquetes Turísticos</a></li>
+                <li><a href="../Registrarse/index.html">Mi cuenta</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="checkin-container">
+        <div class="step-indicator">
+            <span class="step active">1. Datos</span>
+            <span class="step">2. Equipaje</span>
+            <span class="step">3. Confirmación</span>
+        </div>
+
+        <section class="checkin-card">
+            <h2>Realizar check-in</h2>
+            <p class="subtitle">Revisa tu reserva y continúa con el proceso de abordaje.</p>
+
+            <div class="info-box" id="reserva-info">
+                Cargando datos de la reserva...
+            </div>
+
+            <div class="declaration-box">
+                <h3>Declaración del pasajero</h3>
+                <label class="checkbox-container">
+                    <input type="checkbox" id="declaro1">
+                    Confirmo que los datos de mi reserva son correctos.
+                </label>
+                <label class="checkbox-container">
+                    <input type="checkbox" id="declaro2">
+                    Acepto las condiciones de transporte y seguridad.
+                </label>
+            </div>
+
+            <button class="btn-finalizar" id="btn-finalizar">Continuar</button>
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const reservaInfo = document.getElementById('reserva-info');
+            const btnFinalizar = document.getElementById('btn-finalizar');
+            const declaracion1 = document.getElementById('declaro1');
+            const declaracion2 = document.getElementById('declaro2');
+
+            const usuarioReserva = localStorage.getItem('usuarioReserva');
+            const ultimaReservaRaw = localStorage.getItem('ultimaReserva');
+
+            let html = '';
+            if (ultimaReservaRaw) {
+                try {
+                    const reserva = JSON.parse(ultimaReservaRaw);
+                    html = `
+                        <strong>Reserva:</strong> ${reserva.id_reserva || 'N/D'}<br>
+                        <strong>Pasajero:</strong> ${usuarioReserva || (reserva.cliente ? `${reserva.cliente.nombres || ''} ${reserva.cliente.apellidos || ''}`.trim() : 'N/D')}<br>
+                        <strong>Vuelo:</strong> ${reserva.vuelo || 'N/D'}<br>
+                        <strong>Total:</strong> $${Number(reserva.total || 0).toLocaleString('es-CO')}
+                    `;
+                } catch (e) {
+                    html = `<strong>Pasajero:</strong> ${usuarioReserva || 'N/D'}`;
+                }
+            } else {
+                html = `<strong>Pasajero:</strong> ${usuarioReserva || 'N/D'}`;
+            }
+
+            reservaInfo.innerHTML = html;
+
+            btnFinalizar.addEventListener('click', () => {
+                if (!declaracion1.checked || !declaracion2.checked) {
+                    alert('Debes aceptar ambas declaraciones para continuar.');
+                    return;
+                }
+                alert('Check-in completado correctamente.');
+            });
+        });
+    </script>
+</body>
+</html>

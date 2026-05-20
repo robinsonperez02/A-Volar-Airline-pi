@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio Sesion</title>
+    <link rel="stylesheet" href="styleestado_reserva.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+/* Header */
+.navbar {
+    display: flex;
+    justify-content: flex-start; 
+    align-items: center;
+    padding: 10px 20px;
+    gap: 50px; 
+   
+}
+
+.logo {
+    display: flex;
+    align-items: center; 
+    gap: 10px;           
+}
+
+.logo-img {
+    height: 40px;        
+    width: auto;         
+    margin-left: 50px;
+}
+
+.airline-name {
+    color: #8C1C4C;
+    font-weight: 800;
+    font-size: 1.1rem;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 60px;
+    margin-left: 150px; /* Ajustado para mejor visibilidad */
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #4b5563;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: color 0.3s;
+    white-space: nowrap;
+}
+
+.nav-links a:hover {
+    color: #8C1C4C; 
+}
+
+/* FOOTER */
+.footer {
+    background-color: #8C1C4C;
+    color: white;
+    padding: 40px 0;
+    font-size: 0.9rem;
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 30px;
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer h4 { margin-bottom: 15px; font-size: 1rem; color: white; }
+.footer ul { list-style: none; }
+.footer li { margin-bottom: 8px; cursor: pointer; }
+.social-icons { display: flex; gap: 10px; margin-top: 10px; }
+.icon-box {
+    width: 35px; height: 35px; background: white; color: #8C1C4C;
+    border-radius: 5px; display: flex; align-items: center;
+    justify-content: center; font-weight: bold;
+}
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <img src="../logoo.png" alt="Logo A Volar" class="logo-img">
+            <span class="airline-name">A Volar Airline</span>
+        </div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="../index/index.html">Inicio</a></li>
+                <li><a href="../Ofertas/ofertas.html">Ofertas</a></li>
+                <li><a href="../EstadoReserva/estado_reserva.html">Mis Reservas</a></li>
+                <li><a href="../Paquetes/paquetes.html">Paquetes Turísticos</a></li>
+                <li><a href="index.html">Mi cuenta</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="registration-container">
+        <div class="reg-section">
+            <h2>Información personal</h2>
+            <p class="required-hint">Datos requeridos *</p>
+            <div class="reg-grid">
+                <div class="reg-field"><label for="first-name">Primer nombre *</label><input type="text" id="first-name"></div>
+                <div class="reg-field"><label for="middle-name">Segundo nombre</label><input type="text" id="middle-name"></div>
+                <div class="reg-field"><label for="last-name">Apellidos *</label><input type="text" id="last-name"></div>
+                <div class="reg-field"><label for="birth-date">Fecha de nacimiento *</label><input type="date" id="birth-date"></div>
+                <div class="reg-field">
+                    <label for="gender">Genero *</label>
+                    <select id="gender">
+                        <option value="">Selecciona tu genero</option>
+                        <option value="M">Masculino</option>
+                        <option value="F">Femenino</option>
+                        <option value="O">Otro</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="reg-section">
+            <h2>Dirección</h2>
+            <p class="required-hint">Datos requeridos *</p>
+            <div class="reg-grid">
+                <div class="reg-field"><label for="country">Pais *</label><select id="country"><option>Selecciona tu pais</option><option value="Colombia">Colombia</option></select></div>
+                <div class="reg-field"><label for="state">Estado/departamento *</label><input type="text" id="state"></div>
+                <div class="reg-field"><label for="city">Ciudad *</label><input type="text" id="city"></div>
+                <div class="reg-field"><label for="address">Dirección *</label><input type="text" id="address"></div>
+                <div class="reg-field"><label for="zip">Código postal *</label><input type="text" id="zip"></div>
+            </div>
+        </div>
+
+        <div class="reg-section">
+            <h2>Correo / Contacto</h2>
+            <p class="required-hint">Datos requeridos *</p>
+            <div class="reg-grid">
+                <div class="reg-field"><label for="email">Gmail *</label><input type="email" id="email"></div>
+                <div class="reg-field"><label for="confirm-email">Confirma Gmail *</label><input type="email" id="confirm-email"></div>
+                <div class="reg-field"><label for="reg-pass">Contraseña *</label><input type="password" id="reg-pass"></div>
+                <div class="reg-field"><label for="phone">Numero Telefonico *</label><input type="tel" id="phone"></div>
+                <div class="reg-field"><label for="country-code">Código de tu pais *</label><select id="country-code"><option>Selecciona tu codigo</option><option value="+57">+57 (COL)</option></select></div>
+                <div class="reg-field"><label for="alt-phone">Numero Telefonico auxiliar *</label><input type="tel" id="alt-phone"></div>
+            </div>
+        </div>
+
+        <div class="reg-terms">
+            <input type="checkbox" id="accept-terms"> 
+            <label for="accept-terms">He leído y acepto los Términos y Condiciones y la Política de Privacidad de A Volar Airline.</label>
+        </div>
+
+        <button class="btn-create-account">Crear cuenta</button>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Descubre y compra</h4>
+                <ul>
+                    <li>Inicio</li>
+                    <li>Crear tu cuenta</li>
+                    <li>Vuelos</li>
+                    <li>Reservas</li>
+                    <li>Mis viajes</li>
+                    <li>Ofertas</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Información Legal</h4>
+                <ul>
+                    <li>Políticas de privacidad y seguridad</li>
+                    <li>Términos y condiciones</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Nosotros</h4>
+                <p>Somos A volar Airline</p>
+            </div>
+            <div class="footer-col">
+                <h4>Contáctanos</h4>
+                <ul>
+                    <li>Servicio al cliente</li>
+                    <li>WhatsApp 3125638910</li>
+                    <li>Lineal nacional: 601234673</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Nuestras Redes</h4>
+                <div class="social-icons">
+                    <div class="icon-box"><i class="fab fa-facebook-f"></i></div>
+                    <div class="icon-box"><i class="fab fa-instagram"></i></div>
+                    <div class="icon-box"><i class="fab fa-youtube"></i></div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const API_BASE_URL = 'http://127.0.0.1:3000';
+
+        document.querySelector('.btn-create-account').addEventListener('click', async function() {
+            const firstName = document.getElementById('first-name').value.trim();
+            const middleName = document.getElementById('middle-name').value.trim();
+            const lastName = document.getElementById('last-name').value.trim();
+            const birthDate = document.getElementById('birth-date').value;
+            const gender = document.getElementById('gender').value;
+            const country = document.getElementById('country').value.trim();
+            const state = document.getElementById('state').value.trim();
+            const city = document.getElementById('city').value.trim();
+            const address = document.getElementById('address').value.trim();
+            const zip = document.getElementById('zip').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const confirmEmail = document.getElementById('confirm-email').value.trim();
+            const pass = document.getElementById('reg-pass').value;
+            const phone = document.getElementById('phone').value.trim();
+            const countryCode = document.getElementById('country-code').value.trim();
+            const altPhone = document.getElementById('alt-phone').value.trim();
+            const acceptTerms = document.getElementById('accept-terms').checked;
+
+            // Validaciones
+            if (!firstName) {
+                alert("Por favor, ingresa tu primer nombre.");
+                return;
+            }
+
+            if (!lastName) {
+                alert("Por favor, ingresa tus apellidos.");
+                return;
+            }
+
+            if (!email) {
+                alert("Por favor, ingresa tu correo electrónico.");
+                return;
+            }
+
+            if (!pass) {
+                alert("Por favor, ingresa una contraseña.");
+                return;
+            }
+
+            if (email !== confirmEmail) {
+                alert("Los correos electrónicos no coinciden.");
+                return;
+            }
+
+            if (!acceptTerms) {
+                alert("Debes aceptar los términos y condiciones.");
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/registro`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        firstName,
+                        middleName,
+                        lastName,
+                        birthDate: birthDate || null,
+                        gender: gender || null,
+                        country: country || null,
+                        state: state || null,
+                        city: city || null,
+                        address: address || null,
+                        zip: zip || null,
+                        email,
+                        confirmEmail,
+                        password: pass,
+                        phone,
+                        countryCode,
+                        altPhone
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.error || 'No se pudo registrar el usuario');
+                }
+
+                alert('¡Registro exitoso! Ahora puedes iniciar sesión con tu correo.');
+                window.location.href = 'index.html';
+            } catch (error) {
+                alert('Error: ' + error.message);
+            }
+        });
+    </script>
+</body>
+</html>

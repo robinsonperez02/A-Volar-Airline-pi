@@ -1,0 +1,176 @@
+/* --- 1. CONFIGURACIÓN BASE & VARIABLES --- */
+:root {
+    --purple-light: #BA6C8A; /* El lila de tus tarjetas */
+    --purple-dark: #8C1C4C;
+    --vinotinto: #800020;    /* Color para detalles de aerolínea */
+    --white: #ffffff;
+    --bg-gray: #f4f4f9;      /* Fondo gris claro para resaltar tarjetas */
+    --text-main: #232323;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-gray);
+    color: var(--text-main);
+    line-height: 1.6;
+}
+
+/* --- 2. ENCABEZADO --- */
+h1 {
+    text-align: center;
+    color: var(--purple-dark);
+    font-size: 2.5rem;
+    margin: 40px 0;
+    font-weight: 700;
+}
+
+/* --- 3. GRID DE TARJETAS (EL SECRETO DEL ESPACIADO) --- */
+.packages-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 30px;            /* Espacio exacto entre tarjetas */
+    max-width: 1050px;    /* Alinea el bloque con tu buscador */
+    margin: 0 auto;       /* Centra el contenedor en la pantalla */
+    padding: 0 20px 50px; /* Margen inferior y lateral para móviles */
+}
+
+/* --- 4. ESTILO DE LA TARJETA --- */
+.card {
+    background: var(--purple-light);
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: var(--shadow);
+    height: 100%; /* Para que todas midan lo mismo en la fila */
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Imagen y Badge */
+.card-image {
+    position: relative;
+    height: 200px;
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.badge {
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+    background: var(--white);
+    padding: 6px 15px;
+    border-radius: 25px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: #333;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    text-transform: uppercase;
+}
+
+/* Contenido de la Tarjeta */
+.card-content {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* Empuja el contenido hacia abajo */
+}
+
+.card-content h3 {
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+    color: #222;
+}
+
+/* Rating y Puntuación */
+.rating {
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    font-size: 0.9rem;
+}
+
+.score {
+    background: var(--white);
+    padding: 2px 10px;
+    border-radius: 8px;
+    font-weight: bold;
+    margin-right: 8px;
+    color: var(--purple-dark);
+}
+
+/* Detalles de Origen e Inclusión */
+.origin {
+    font-size: 0.9rem;
+    color: #2f2f2f;
+    margin-bottom: 2px;
+}
+
+.includes {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--purple-dark);
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid rgba(0,0,0,0.1);
+    margin: 15px 0;
+}
+
+/* --- 5. SECCIÓN DE PRECIO --- */
+.price-section {
+    margin-top: auto; /* Alinea el precio siempre al fondo de la tarjeta */
+    text-align: center;
+}
+
+.price-section span {
+    font-size: 0.8rem;
+    color: #2f2f2f;
+}
+
+.price-tag {
+    background: var(--white);
+    color: var(--text-main);
+    padding: 8px 25px;
+    border-radius: 30px;
+    font-weight: 800;
+    font-size: 1.1rem;
+    margin-top: 8px;
+    display: inline-block;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+/* --- 6. RESPONSIVIDAD --- */
+@media (max-width: 992px) {
+    .packages-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 columnas en tablets */
+    }
+}
+
+@media (max-width: 600px) {
+    .packages-grid {
+        grid-template-columns: 1fr; /* 1 columna en celulares */
+        padding: 0 15px 30px;
+    }
+    
+    h1 {
+        font-size: 1.8rem;
+    }
+}

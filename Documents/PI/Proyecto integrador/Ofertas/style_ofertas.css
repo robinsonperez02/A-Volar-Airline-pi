@@ -1,0 +1,183 @@
+/* --- 1. CONFIGURACIÓN BASE --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #f0f0f0;
+}
+
+/* --- 2. CONTENEDORES PRINCIPALES --- */
+.seccion-ofertas {
+    max-width: 1000px; 
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.titulo-principal {
+    color: #8C1C4C;
+    margin-bottom: 40px;
+    text-align: center;
+    font-size: 34px;
+}
+
+/* Superiores: 4 columnas */
+.contenedor-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+/* Inferiores: 2 columnas */
+.grid-horizontal {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px; /* Espacio uniforme entre todas las tarjetas */
+}
+
+/* --- 4. TARJETAS VERTICALES (Superiores) --- */
+.tarjeta {
+    background-color: #BA6C8A; 
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.tarjeta img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+}
+
+.contenido {
+    padding: 15px;
+    text-align: left;
+}
+
+.contenido h3 { 
+    margin-bottom: 5px; 
+    font-size: 18px; 
+    color: #000; 
+}
+
+.contenido p { 
+    font-size: 13px; 
+    color: #333; 
+}
+
+/* --- 5. TARJETAS HORIZONTALES (Inferiores - Corregidas) --- */
+.card-h {
+    display: flex;
+    background-color: #BA6C8A; ; /* Fondo lila principal */
+    border-radius: 60px; /* Redondeo tipo cápsula según imagen */
+    height: 125px;
+    overflow: hidden;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.card-h-img {
+    width: 40%; /* Espacio exacto para la imagen */
+    height: 100%;
+}
+
+.card-h-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 60px 0 0 60px; /* Redondeo solo en el extremo izquierdo */
+}
+
+.card-h-content {
+    width: 60%; /* Espacio para el texto y precio */
+    padding: 12px 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Empuja el precio al fondo */
+    height: 100%;
+    text-align: left;
+}
+
+.card-h-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-h-header h3 { 
+    font-size: 17px; 
+    color: #000; 
+    margin: 0;
+}
+
+.card-h-content p {
+    font-size: 12px;
+    color: #333;
+    margin-top: -10px; /* Ajuste para centrar visualmente el texto */
+}
+
+/* --- 6. ELEMENTOS BLANCOS (Precio y Etiquetas) --- */
+.precio, .card-h-price {
+    background: white;
+    padding: 7px 15px;
+    border-radius: 20px;
+    font-weight: bold;
+    color: #333;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Posicionamiento del precio en horizontal */
+.card-h-price {
+    align-self: flex-end; /* Alineado a la derecha inferior */
+    min-width: 130px;
+    margin-bottom: 5px;
+}
+
+/* Posicionamiento del precio en vertical */
+.precio {
+    margin-top: 15px;
+}
+
+.badge, .badge-millas {
+    background: white;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 10px;
+    font-weight: bold;
+    color: #333;
+}
+
+/* --- 7. RESPONSIVIDAD --- */
+@media (max-width: 900px) {
+    .contenedor-grid { 
+        grid-template-columns: repeat(2, 1fr); 
+    }
+    .grid-horizontal { 
+        grid-template-columns: 1fr; 
+    }
+}
+
+@media (max-width: 500px) {
+    .contenedor-grid { 
+        grid-template-columns: 1fr; 
+    }
+    .card-h {
+        height: auto;
+        flex-direction: column;
+        border-radius: 20px;
+    }
+    .card-h-img, .card-h-content {
+        width: 100%;
+    }
+    .card-h-img img {
+        border-radius: 20px 20px 0 0;
+        height: 120px;
+    }
+}

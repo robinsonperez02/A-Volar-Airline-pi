@@ -1,0 +1,1050 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+}
+
+body {
+    position: relative;
+    min-height: 100vh; /* Asegura que el cuerpo ocupe toda la pantalla */
+    overflow-x: hidden; /* Evita desplazamientos horizontales no deseados */
+}
+
+body::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 1427px;
+    height: 951px;
+    max-width: 95%;
+    max-height: 90vh; /* Evita que se recorte en pantallas poco altas */
+    background: url('198d21ae-9502-48b0-8192-cb049b96fac2.jpg') no-repeat center center;
+    background-size: contain; /* Ajusta la imagen completa sin recortarla */
+    opacity: 0.3; /* Opacidad del 30% solicitada */
+    z-index: -1; /* Se coloca detrás del contenido y del login */
+    pointer-events: none; /* Permite hacer clic en los campos del login a pesar de la imagen */
+}
+
+/* Header */
+/* Contenedor del logo */
+.logo {
+    display: flex;
+    align-items: center; 
+    gap: 10px;           
+}
+
+/* Ajuste del tamaÃ±o de la imagen */
+.logo-img {
+    height: 40px;        
+    width: auto;         
+    object-fit: contain;
+}
+
+
+.navbar {
+    display: flex;
+    align-items: center;
+    padding: 15px 10%;
+}
+
+.airline-name {
+    color: #8C1C4C;
+    font-weight: 800;
+    font-size: 1.1rem;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 60px;
+    margin: 0 auto;
+    padding: 0;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #4b5563;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: color 0.3s;
+    white-space: nowrap; /* Evita que los nombres largos se partan en dos lÃ­neas */
+}
+
+.nav-links a:hover {
+    color: #8C1C4C; 
+}
+
+.hero-search {
+    width: 100%;
+    background: url('fondo-busqueda.jpg') center/cover no-repeat, #f3f4f6;
+    background-attachment: fixed;
+    padding: 60px 10%;
+}
+
+.hero-search-content {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.hero-search .main-title {
+    font-size: 2.8rem;
+    color: #1f2937;
+    margin-bottom: 10px;
+    line-height: 1.1;
+}
+
+.hero-search .hero-subtitle {
+    font-size: 20px;
+    color: #374151;
+    margin-bottom: 30px;
+    line-height: 1.4;
+}
+
+.hero-search .search-card {
+    background: white;
+    border-radius: 24px;
+    padding: 30px;
+    box-shadow: 0 15px 40px rgba(15, 23, 42, 0.08);
+    margin: 0 auto;
+    margin-top: 30px;
+    max-width: 1000px;
+    text-align: left;
+}
+
+.feature-section {
+    background: #ffffff;
+    padding: 60px 10%;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.feature-card {
+    background: #f8fafc;
+    border-radius: 24px;
+    padding: 28px 24px;
+    text-align: center;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+}
+
+.feature-icon {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(179, 48, 99, 0.12);
+    color: #8C1C4C;
+    font-size: 28px;
+}
+
+.feature-card h3 {
+    color: #8C1C4C;
+    font-size: 1.05rem;
+    margin-bottom: 14px;
+}
+
+.feature-card p {
+    color: #4b5563;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.destinations-section {
+    background: #f9fafb;
+    padding: 60px 10%;
+}
+
+.destinations-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.destinations-header h2 {
+    font-size: 2rem;
+    color: #1f2937;
+}
+
+.destinations-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.destination-card {
+    position: relative;
+    border-radius: 28px;
+    min-height: 380px;
+    overflow: hidden;
+    background: #111827;
+    color: white;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+}
+
+.destination-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(15,23,42,0.18), rgba(15,23,42,0.92));
+    pointer-events: none;
+}
+
+.destination-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.destination-card-overlay {
+    position: relative;
+    z-index: 2;
+    padding: 24px;
+    width: 100%;
+    background: #f3f4f6;
+    backdrop-filter: blur(4px);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    border-radius: 0 0 28px 28px;
+    justify-content: center;
+}
+
+.destination-city,
+.destination-text,
+.destination-price,
+.destination-savings {
+    color: #111827;
+    text-shadow: none;
+}
+
+.destination-savings {
+    background: rgba(0, 0, 0, 0.08);
+    color: #111827;
+}
+
+.destination-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.destination-city {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #111827;
+}
+
+.destination-savings {
+    font-size: 0.8rem;
+    padding: 8px 12px;
+    border-radius: 999px;
+    background: #C4A747;
+    color: #111827;
+}
+
+.destination-text {
+    font-size: 0.9rem;
+    opacity: 0.85;
+    margin-bottom: 12px;
+    color: #111827;
+}
+
+.destination-price {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.95);
+    color: #111827;
+    padding: 12px 18px;
+    border-radius: 999px;
+    font-weight: 700;
+}
+
+/* Integración de la sección de Login */
+.login-section {
+    background-color: #e0e0e0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 80px 0;
+    min-height: 500px;
+}
+
+.login-card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    width: 350px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    border: 1px solid #ccc;
+    font-family: sans-serif;
+}
+
+.login-card h2 {
+    color: #8C1C4C; 
+    margin-top: 0;
+    font-size: 1.5rem;
+    text-align: left;
+}
+
+.signup-link {
+    font-size: 0.9rem;
+    margin-bottom: 25px;
+    text-align: left;
+}
+
+.signup-link a {
+    color: #8C1C4C;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.input-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    color: #333;
+}
+
+.login-card .input-field {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #999;
+    border-radius: 10px;
+    background-color: #e0e0e0;
+    box-sizing: border-box;
+}
+
+.password-wrapper {
+    position: relative;
+}
+
+.eye-icon {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #333;
+    cursor: pointer;
+}
+
+.submit-btn {
+    background-color: #8C1C4C;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    float: right;
+    margin-top: 10px;
+}
+
+.login-card::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+/* Estilos de Registro Integrados */
+.registration-container {
+    padding: 40px 10%;
+    background: rgba(224, 224, 224, 0.7); /* Deja ver la imagen de fondo */
+}
+
+.reg-section {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.reg-section h2 {
+    color: #8C1C4C; /* Color corporativo */
+    margin-top: 0;
+    font-size: 1.5rem;
+    margin-bottom: 5px;
+}
+
+.required-hint {
+    font-size: 0.75rem;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.reg-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.reg-field {
+    display: flex;
+    flex-direction: column;
+}
+
+.reg-field label {
+    font-size: 0.8rem;
+    margin-bottom: 8px;
+    font-weight: 700;
+    color: #333;
+}
+
+.reg-field input, .reg-field select {
+    background: #f0f0f0;
+    border: 1px solid #ccc;
+    padding: 12px;
+    border-radius: 10px;
+    outline: none;
+    font-size: 0.9rem;
+}
+
+.reg-terms {
+    margin: 30px 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.9rem;
+}
+
+.btn-create-account {
+    background: #8C1C4C; /* Color corporativo */
+    color: white;
+    border: none;
+    padding: 15px 50px;
+    border-radius: 25px;
+    font-weight: 700;
+    cursor: pointer;
+    display: block;
+    margin: 0 auto;
+    font-size: 1rem;
+    transition: filter 0.3s;
+}
+
+.search-tabs {
+    display: inline-flex;
+    gap: 10px;
+    background: #e5e7eb;
+    border-radius: 999px;
+    padding: 8px;
+    margin-bottom: 25px;
+}
+
+.tab {
+    border: none;
+    background: transparent;
+    color: #475569;
+    padding: 12px 20px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.tab.active {
+    background: #8C1C4C;
+    color: white;
+}
+
+.search-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 20px;
+    align-items: end;
+    margin-bottom: 20px;
+}
+
+.search-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.search-field label {
+    font-size: 0.85rem;
+    color: #6b7280;
+}
+
+.search-field input {
+    border: 1px solid #d1d5db;
+    border-radius: 16px;
+    padding: 16px 18px;
+    font-size: 0.95rem;
+    color: #111827;
+    background: #f8fafc;
+}
+
+.search-field.passengers {
+    max-width: 120px;
+}
+
+.btn-search {
+    background: #8C1C4C;
+    color: white;
+    border: none;
+    border-radius: 16px;
+    padding: 18px 28px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+/* Footer */
+.footer {
+    background-color: #8C1C4C;
+    color: white;
+    padding: 40px 10%;
+    font-size: 0.9rem;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 30px;
+}
+
+.footer h4 {
+    margin-bottom: 15px;
+    font-size: 1rem;
+    color: white;
+}
+
+.footer ul {
+    list-style: none;
+}
+
+.footer li {
+    margin-bottom: 8px;
+    cursor: pointer;
+}
+
+.social-icons {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.icon-box {
+    width: 35px;
+    height: 35px;
+    background: white;
+    color: #8C1C4C;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+@media (max-width: 900px) {
+    .search-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .navbar {
+        padding: 15px 5%;
+    }
+
+    .nav-links {
+        gap: 30px;
+        margin: 0 auto;
+    }
+
+    .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .destinations-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .reg-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    body::after {
+        max-width: 90%;
+        max-height: 80vh;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Header responsive */
+    .navbar {
+        padding: 10px 5%;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .logo-img {
+        height: 35px;
+    }
+
+    .airline-name {
+        font-size: 1rem;
+    }
+
+    .nav-links {
+        gap: 20px;
+        margin: 0;
+        padding: 0;
+        flex-wrap: wrap;
+        justify-content: center;
+        width: 100%;
+    }
+
+    .nav-links a {
+        font-size: 0.75rem;
+    }
+
+    .hero-search {
+        padding: 40px 5%;
+    }
+
+    .hero-search-content {
+        max-width: 100%;
+    }
+
+    .hero-search .main-title {
+        font-size: 2rem;
+    }
+
+    .hero-search .hero-subtitle {
+        font-size: 16px;
+    }
+
+    .search-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .feature-card {
+        padding: 20px 16px;
+        border-radius: 16px;
+    }
+
+    .feature-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 24px;
+    }
+
+    .feature-card h3 {
+        font-size: 1rem;
+    }
+
+    .feature-card p {
+        font-size: 0.9rem;
+    }
+
+    .destinations-section {
+        padding: 40px 5%;
+    }
+
+    .destinations-header h2 {
+        font-size: 1.5rem;
+    }
+
+    .destinations-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .destination-card {
+        min-height: 250px;
+        border-radius: 20px;
+    }
+
+    /* Login/Registration */
+    .login-card {
+        padding: 25px;
+        border-radius: 20px;
+        max-width: 500px;
+    }
+
+    .login-card h1 {
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    .form-group label {
+        font-size: 0.85rem;
+    }
+
+    .form-group input {
+        padding: 10px;
+        font-size: 0.85rem;
+    }
+
+    .submit-btn {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+
+    /* Registration */
+    .registration-container {
+        padding: 30px 5%;
+    }
+
+    .reg-section {
+        padding: 25px;
+        border-radius: 18px;
+        margin-bottom: 20px;
+    }
+
+    .reg-section h2 {
+        font-size: 1.3rem;
+        margin-bottom: 15px;
+    }
+
+    .reg-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .reg-field label {
+        font-size: 0.75rem;
+    }
+
+    .reg-field input, .reg-field select {
+        padding: 10px;
+        font-size: 0.85rem;
+        border-radius: 8px;
+    }
+
+    .btn-create-account {
+        padding: 12px 30px;
+        font-size: 0.95rem;
+    }
+
+    body::after {
+        max-width: 95%;
+        max-height: 70vh;
+    }
+}
+
+@media (max-width: 640px) {
+    /* Header */
+    .navbar {
+        padding: 8px 3%;
+        gap: 10px;
+    }
+
+    .logo-img {
+        height: 30px;
+    }
+
+    .airline-name {
+        font-size: 0.9rem;
+    }
+
+    .nav-links {
+        gap: 10px;
+        padding: 0;
+    }
+
+    .nav-links a {
+        font-size: 0.65rem;
+    }
+
+    /* Hero Search */
+    .hero-search {
+        padding: 30px 3%;
+    }
+
+    .hero-search .main-title {
+        font-size: 1.5rem;
+    }
+
+    .hero-search .hero-subtitle {
+        font-size: 14px;
+    }
+
+    .search-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .search-field {
+        gap: 6px;
+    }
+
+    .search-field label {
+        font-size: 0.7rem;
+    }
+
+    .search-field input {
+        padding: 9px;
+        font-size: 0.8rem;
+        border-radius: 8px;
+    }
+
+    /* Features */
+    .feature-section {
+        padding: 40px 3%;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .feature-card {
+        padding: 15px 12px;
+        border-radius: 14px;
+    }
+
+    .feature-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+        margin-bottom: 12px;
+    }
+
+    .feature-card h3 {
+        font-size: 0.9rem;
+        margin-bottom: 8px;
+    }
+
+    .feature-card p {
+        font-size: 0.8rem;
+    }
+
+    /* Destinations */
+    .destinations-section {
+        padding: 30px 3%;
+    }
+
+    .destinations-header h2 {
+        font-size: 1.3rem;
+    }
+
+    .destinations-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .destination-card {
+        min-height: 200px;
+        border-radius: 16px;
+    }
+
+    .destination-card-overlay {
+        padding: 14px;
+        border-radius: 0 0 16px 16px;
+    }
+
+    .destination-city {
+        font-size: 0.9rem;
+    }
+
+    .destination-savings {
+        font-size: 0.7rem;
+        padding: 5px 10px;
+    }
+
+    .destination-price {
+        font-size: 0.85rem;
+        padding: 6px 12px;
+    }
+
+    /* Login */
+    .hero-search .search-card {
+        padding: 20px;
+        border-radius: 16px;
+    }
+
+    .login-card {
+        padding: 20px;
+        border-radius: 16px;
+        max-width: 100%;
+    }
+
+    .login-card h1 {
+        font-size: 1.2rem;
+        margin-bottom: 15px;
+    }
+
+    .form-group {
+        margin-bottom: 12px;
+    }
+
+    .form-group label {
+        font-size: 0.75rem;
+        margin-bottom: 5px;
+    }
+
+    .form-group input {
+        padding: 8px;
+        font-size: 0.8rem;
+        border-radius: 8px;
+        height: auto;
+        min-height: 36px;
+    }
+
+    .submit-btn {
+        padding: 10px 15px;
+        font-size: 0.85rem;
+        border-radius: 16px;
+    }
+
+    /* Registration */
+    .registration-container {
+        padding: 20px 3%;
+    }
+
+    .reg-section {
+        padding: 18px;
+        border-radius: 14px;
+        margin-bottom: 15px;
+    }
+
+    .reg-section h2 {
+        font-size: 1.1rem;
+        margin-bottom: 12px;
+    }
+
+    .required-hint {
+        font-size: 0.7rem;
+        margin-bottom: 15px;
+    }
+
+    .reg-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .reg-field label {
+        font-size: 0.7rem;
+        margin-bottom: 4px;
+    }
+
+    .reg-field input, .reg-field select {
+        padding: 8px;
+        font-size: 0.8rem;
+        border-radius: 8px;
+        height: auto;
+        min-height: 36px;
+    }
+
+    .reg-terms {
+        margin: 15px 0;
+        gap: 8px;
+        font-size: 0.8rem;
+    }
+
+    .btn-create-account {
+        padding: 10px 25px;
+        font-size: 0.85rem;
+        border-radius: 20px;
+    }
+
+    /* Footer */
+    .footer {
+        padding: 20px 3%;
+        font-size: 0.75rem;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .footer h4 {
+        font-size: 0.9rem;
+    }
+
+    .footer li {
+        font-size: 0.75rem;
+    }
+
+    .social-icons {
+        gap: 6px;
+    }
+
+    .icon-box {
+        width: 30px;
+        height: 30px;
+        font-size: 0.75rem;
+    }
+
+    /* Background */
+    body::after {
+        max-width: 98%;
+        max-height: 60vh;
+    }
+}
+
+@media (max-width: 480px) {
+    .navbar {
+        padding: 6px 2%;
+    }
+
+    .airline-name {
+        font-size: 0.8rem;
+    }
+
+    .nav-links {
+        gap: 6px;
+    }
+
+    .nav-links a {
+        font-size: 0.6rem;
+    }
+
+    .hero-search {
+        padding: 20px 2%;
+    }
+
+    .hero-search .main-title {
+        font-size: 1.2rem;
+    }
+
+    .search-grid {
+        gap: 8px;
+    }
+
+    .registration-container {
+        padding: 15px 2%;
+    }
+
+    .reg-grid {
+        gap: 10px;
+    }
+
+    body::after {
+        max-width: 100%;
+        max-height: 50vh;
+    }
+}

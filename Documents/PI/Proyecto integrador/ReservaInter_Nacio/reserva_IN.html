@@ -1,0 +1,50 @@
+
+<div class="banner-principal">
+    <div class="main-wrapper"> 
+        <section class="search-box">
+            <div class="tabs-container">
+                <button class="tab-btn active" data-type="round-trip">Ida y vuelta</button>
+                <button class="tab-btn" data-type="one-way">Solo ida</button>
+            </div>
+            
+            <form class="search-grid" id="search-form">
+                <div class="input-group">
+                    <label>Origen</label>
+                    <div class="autocomplete-wrap">
+                        <input type="text" id="origin" placeholder="Ciudad origen" autocomplete="off" required>
+                        <div class="suggestions" id="origin-suggestions"></div>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Destino</label>
+                    <div class="autocomplete-wrap">
+                        <input type="text" id="destination" placeholder="Ciudad destino" autocomplete="off" required>
+                        <div class="suggestions" id="destination-suggestions"></div>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Fecha de salida</label>
+                    <input type="date" id="departure-date" required>
+                </div>
+                <div class="input-group" id="return-group">
+                    <label>Fecha de regreso</label>
+                    <input type="date" id="return-date">
+                </div>
+                <div class="input-group">
+                    <label>Pasajeros</label>
+                    <input type="number" id="passengers" value="1" min="1">
+                </div>
+                <div class="button-container">
+                    <button type="submit" class="btn-buscar-form">Buscar Vuelo</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Resultados de búsqueda -->
+        <section id="results-section" class="results-area" style="display: none; margin-top: 20px;">
+            <h2 class="results-title">Vuelos encontrados</h2>
+            <div id="results-list"></div>
+        </section>
+        
+    </div>
+</div>

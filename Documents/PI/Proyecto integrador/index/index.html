@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styleestado_reserva.css">
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+/* Header */
+.navbar {
+    display: flex;
+    justify-content: flex-start; 
+    align-items: center;
+    padding: 10px 20px;
+    gap: 50px; 
+   
+}
+
+.logo {
+    display: flex;
+    align-items: center; 
+    gap: 10px;           
+}
+
+.logo-img {
+    height: 40px;        
+    width: auto;         
+    margin-left: 50px;
+}
+
+.airline-name {
+    color: #8C1C4C;
+    font-weight: 800;
+    font-size: 1.1rem;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 60px;
+    margin-left: 150px; /* Ajustado para mejor visibilidad */
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #4b5563;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: color 0.3s;
+    white-space: nowrap;
+}
+
+.nav-links a:hover {
+    color: #8C1C4C; 
+}
+
+/* FOOTER */
+.footer {
+    background-color: #8C1C4C;
+    color: white;
+    padding: 40px 0;
+    font-size: 0.9rem;
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 30px;
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer h4 { margin-bottom: 15px; font-size: 1rem; color: white; }
+.footer ul { list-style: none; }
+.footer li { margin-bottom: 8px; cursor: pointer; }
+.social-icons { display: flex; gap: 10px; margin-top: 10px; }
+.icon-box {
+    width: 35px; height: 35px; background: white; color: #8C1C4C;
+    border-radius: 5px; display: flex; align-items: center;
+    justify-content: center; font-weight: bold;
+}
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <img src="../logoo.png" alt="Logo A Volar" class="logo-img">
+            <span class="airline-name">A Volar Airline</span>
+        </div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="../Ofertas/ofertas.html">Ofertas</a></li>
+                <li><a href="../EstadoReserva/estado_reserva.html">Mis Reservas</a></li>
+                <li><a href="../Paquetes/paquetes.html">Paquetes Turísticos</a></li>
+                <li><a href="../Registrarse/index.html">Mi cuenta</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="main-wrapper">
+        <div class="hero-messages">
+            <h1 class="hero-title-main">Descubre el mundo con nosotros</h1>
+            <p class="hero-subtitle-main">Encuentra los mejores vuelos a los destinos mas increibles del mundo</p>
+        </div>
+
+        <section class="search-box">
+            <div class="tabs-container">
+                <button class="tab-btn active" data-type="round-trip">Ida y vuelta</button>
+                <button class="tab-btn" data-type="one-way">Solo ida</button>
+            </div>
+            
+            <form class="search-grid" id="search-form">
+                <div class="input-group">
+                    <label>Origen</label>
+                    <div class="autocomplete-wrap">
+                        <input type="text" id="origin" placeholder="Ciudad origen" autocomplete="off" required>
+                        <div class="suggestions" id="origin-suggestions"></div>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Destino</label>
+                    <div class="autocomplete-wrap">
+                        <input type="text" id="destination" placeholder="Ciudad destino" autocomplete="off" required>
+                        <div class="suggestions" id="destination-suggestions"></div>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Fecha de salida</label>
+                    <input type="date" id="departure-date" required>
+                </div>
+                
+                <div class="input-group" id="return-group">
+                    <label>Fecha de regreso</label>
+                    <input type="date" id="return-date">
+                </div>
+
+                <div class="input-group">
+                    <label>Pasajeros</label>
+                    <input type="number" id="passengers" value="1" min="1">
+                </div>
+
+                <div class="button-container">
+                    <button type="submit" class="btn-buscar-form">Buscar Vuelo</button>
+                </div>
+            </form>
+        </section>
+
+        <section id="results-section" class="results-area">
+            <h2 class="results-title">Vuelos encontrados</h2>
+            <div id="results-list"></div>
+        </section>
+    </main>
+
+    <div class="features-container">
+        <div class="feature-item">
+            <div class="icon-circle">🛡️</div>
+            <h3>Reserva segura</h3>
+            <p>Tus datos están protegidos</p>
+        </div>
+        <div class="feature-item">
+            <div class="icon-circle">🕒</div>
+            <h3>Disponibilidad 24/7</h3>
+            <p>Reserva tus vuelos en cualquier momento</p>
+        </div>
+        <div class="feature-item">
+            <div class="icon-circle">🏆</div>
+            <h3>Mejores precios</h3>
+            <p>Garantizamos las tarifas más competitivas del mercado</p>
+        </div>
+        <div class="feature-item">
+            <div class="icon-circle">🎧</div>
+            <h3>Soporte dedicado</h3>
+            <p>Nuestro equipo esta siempre disponible para ayudarte</p>
+        </div>
+    </div>
+
+    <section class="hero-section">
+      <div class="hero-content">
+        <h1>¡Descubre la<br>diversidad de<br>Colombia!</h1>
+        <p>No te pierdas la oportunidad de vivir<br>experiencias inolvidables</p>
+      </div>
+    </section>
+
+    <h2 class="offers-message">Arma tu viaje completo con nosotros</h2>
+
+    <section class="destinations-section">
+        <div class="destinations-grid">
+            <article class="destination-card">
+                <img class="destination-img" src="Bogota.jpg" alt="Bogotá">
+                <div class="destination-card-overlay">
+                    <div class="destination-info">
+                        <span class="destination-city">Bogotá</span>
+                        <span class="destination-savings">Ahorra 20%</span>
+                    </div>
+                    <p class="destination-text">Proyecto desde</p>
+                    <span class="destination-price">COP $86.000</span>
+                </div>
+            </article>
+            <article class="destination-card">
+                <img class="destination-img" src="medellin.jpg" alt="Medellín">
+                <div class="destination-card-overlay">
+                    <div class="destination-info">
+                        <span class="destination-city">Medellín</span>
+                        <span class="destination-savings">Ahorra 20%</span>
+                    </div>
+                    <p class="destination-text">Proyecto desde</p>
+                    <span class="destination-price">COP $86.000</span>
+                </div>
+            </article>
+            <article class="destination-card">
+                <img class="destination-img" src="villa.jpg" alt="Villavicencio">
+                <div class="destination-card-overlay">
+                    <div class="destination-info">
+                        <span class="destination-city">Villavicencio</span>
+                        <span class="destination-savings">Ahorra 20%</span>
+                    </div>
+                    <p class="destination-text">Proyecto desde</p>
+                    <span class="destination-price">COP $86.000</span>
+                </div>
+            </article>
+            <article class="destination-card">
+                <img class="destination-img" src="Bucaramanga.jpg" alt="Bucaramanga">
+                <div class="destination-card-overlay">
+                    <div class="destination-info">
+                        <span class="destination-city">Bucaramanga</span>
+                        <span class="destination-savings">Ahorra 5%</span>
+                    </div>
+                    <p class="destination-text">Proyecto desde</p>
+                    <span class="destination-price">COP $100.000</span>
+                </div>
+            </article>
+            <article class="destination-card">
+                <img class="destination-img" src="Bara.jpg" alt="Barranquilla">
+                <div class="destination-card-overlay">
+                    <div class="destination-info">
+                        <span class="destination-city">Barranquilla</span>
+                        <span class="destination-savings">Ahorra 20%</span>
+                    </div>
+                    <p class="destination-text">Proyecto desde</p>
+                    <span class="destination-price">COP $86.000</span>
+                </div>
+            </article>
+            <article class="destination-card">
+                <img class="destination-img" src="Cali1.jpg" alt="Cali">
+                <div class="destination-card-overlay">
+                    <div class="destination-info">
+                        <span class="destination-city">Cali</span>
+                        <span class="destination-savings">Ahorra 20%</span>
+                    </div>
+                    <p class="destination-text">Proyecto desde</p>
+                    <span class="destination-price">COP $76.000</span>
+                </div>
+            </article>
+            <article class="destination-card">
+                <img class="destination-img" src="sanandres.jpg" alt="San Andrés">
+                <div class="destination-card-overlay">
+                    <div class="destination-info">
+                        <span class="destination-city">San Andrés</span>
+                        <span class="destination-savings">Ahorra 15%</span>
+                    </div>
+                    <p class="destination-text">Proyecto desde</p>
+                    <span class="destination-price">COP $180.000</span>
+                </div>
+            </article>
+            <article class="destination-card">
+                <img class="destination-img" src="cucuta.jpg" alt="Pereira">
+                <div class="destination-card-overlay">
+                    <div class="destination-info">
+                        <span class="destination-city">Pereira</span>
+                        <span class="destination-savings">Ahorra 10%</span>
+                    </div>
+                    <p class="destination-text">Proyecto desde</p>
+                    <span class="destination-price">COP $95.000</span>
+                </div>
+            </article>
+            <article class="destination-card">
+                <img class="destination-img" src="Bogota.jpg" alt="Leticia">
+                <div class="destination-card-overlay">
+                    <div class="destination-info">
+                        <span class="destination-city">Leticia</span>
+                        <span class="destination-savings">Ahorra 25%</span>
+                    </div>
+                    <p class="destination-text">Proyecto desde</p>
+                    <span class="destination-price">COP $210.000</span>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Descubre y compra</h4>
+                <ul>
+                    <li>Inicio</li>
+                    <li>Crear tu cuenta</li>
+                    <li>Vuelos</li>
+                    <li>Reservas</li>
+                    <li>Mis viajes</li>
+                    <li>Ofertas</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Información Legal</h4>
+                <ul>
+                    <li>Políticas de privacidad y seguridad</li>
+                    <li>Términos y condiciones</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Nosotros</h4>
+                <p>Somos A volar Airline</p>
+            </div>
+            <div class="footer-col">
+                <h4>Contáctanos</h4>
+                <ul>
+                    <li>Servicio al cliente</li>
+                    <li>WhatsApp 3125638910</li>
+                    <li>Lineal nacional: 601234673</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Nuestras Redes</h4>
+                <div class="social-icons">
+                    <div class="icon-box"><i class="fab fa-facebook-f"></i></div>
+                    <div class="icon-box"><i class="fab fa-instagram"></i></div>
+                    <div class="icon-box"><i class="fab fa-youtube"></i></div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const returnGroup = document.getElementById('return-group');
+            const returnInput = document.getElementById('return-date');
+
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+
+                    if (btn.getAttribute('data-type') === 'one-way') {
+                        returnGroup.style.display = 'none';
+                    } else {
+                        returnGroup.style.display = 'block';
+                    }
+                });
+            });
+        });
+    </script>
+    <script src="../main_buscador.js"></script>
+</body>
+</html>

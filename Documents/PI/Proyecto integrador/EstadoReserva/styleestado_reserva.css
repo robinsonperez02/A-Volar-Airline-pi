@@ -1,0 +1,547 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* Header */
+.navbar {
+    display: flex;
+    justify-content: flex-start; 
+    align-items: center;
+    padding: 10px 20px;
+    gap: 50px; 
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); /* Sombra suave inferior */
+}
+
+.logo {
+    display: flex;
+    align-items: center; 
+    gap: 10px;           
+}
+
+.logo-img {
+    height: 40px;        
+    width: auto;         
+    margin-left: 50px;
+}
+
+.airline-name {
+    color: #8C1C4C;
+    font-weight: 800;
+    font-size: 1.1rem;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 60px;
+    margin-left: 150px; /* Ajustado para mejor visibilidad */
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #4b5563;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: color 0.3s;
+    white-space: nowrap;
+}
+
+.nav-links a:hover {
+    color: #8C1C4C; 
+}
+
+/* Hero Section */
+.hero {
+    width: 100%;
+    background: linear-gradient(rgba(255,255,255,0.7), rgba(255,255,255,0.7)), url('imafondo.png');
+    height: 660px;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    padding: 0 10%;
+}
+
+.hero-content {
+    color: white;
+    max-width: 550px;
+}
+
+.label {
+    font-size: 15px;       
+    font-weight: 600;      
+    letter-spacing: 1px;   
+    color: #5C1337; 
+    display: block;
+    margin-bottom: 30px;
+}
+
+.main-title {
+    font-size: 34px;
+    font-weight: 700; 
+    line-height: 1.1; 
+    margin-bottom: 25px;
+    color: #5C1337 ;
+}
+
+.line {
+    width: 100px;       
+    height: 3px;        
+    background: #5C1337 ;
+    margin-bottom: 25px;
+}
+
+.description {
+    font-size: 14px;      
+    font-weight: 400;       
+    line-height: 1.5;      
+    color: #5C1337; 
+    margin-bottom: 30px;
+}
+
+/* Formulario */
+.form-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 320px;
+}
+
+.input-field {
+    padding: 15px 20px;
+    border-radius: 12px;
+    border: 1px solid #ccc;
+    background: #f3f4f6;
+    font-size: 14px;
+    transition: all 0.3s;
+}
+
+.input-field:focus {
+    outline: none;
+    border-color: #8C1C4C;
+    background: #fff;
+}
+
+.btn-buscar {
+    padding: 15px;
+    border-radius: 12px;
+    border: none;
+    background: #8C1C4C;
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s, transform 0.2s;
+}
+
+.btn-buscar:hover {
+    background: #5C1337;
+    transform: translateY(-2px);
+}
+
+/* Feedback Msg */
+.feedback-msg {
+    margin-top: 20px;
+    font-weight: 600;
+    font-size: 14px;
+    min-height: 20px;
+}
+.feedback-msg {
+            margin-top: 15px;
+            font-size: 14px;
+            font-weight: 600;
+            min-height: 20px;
+        }
+        .error-text { color: #a4161a; }
+        .success-text { color: #2d6a4f; }
+        .loading-text { color: #5C1337; opacity: 0.7; }
+
+/* Footer */
+.footer {
+    background-color: #8C1C4C;
+    color: white;
+    padding: 50px 10%;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 30px;
+}
+
+.footer h4 {
+    margin-bottom: 20px;
+    font-size: 1rem;
+}
+
+.footer ul {
+    list-style: none;
+}
+
+.footer li {
+    margin-bottom: 10px;
+    font-size: 0.85rem;
+    opacity: 0.8;
+    cursor: pointer;
+}
+
+.footer li:hover {
+    opacity: 1;
+}
+
+.social-icons {
+    display: flex;
+    gap: 10px;
+}
+
+.icon-box {
+    width: 35px;
+    height: 35px;
+    background: white;
+    color: #8C1C4C;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+/* ===== MEDIA QUERIES RESPONSIVE ===== */
+
+/* Tabletas (768px - 1024px) */
+@media (max-width: 1024px) {
+    .navbar {
+        padding: 10px 5%;
+        gap: 30px;
+    }
+
+    .logo-img {
+        height: 35px;
+        margin-left: 20px;
+    }
+
+    .nav-links {
+        gap: 30px;
+        margin-left: 50px;
+    }
+
+    .hero {
+        height: 500px;
+        padding: 0 5%;
+    }
+
+    .hero-content {
+        max-width: 450px;
+    }
+
+    .main-title {
+        font-size: 28px;
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Móviles medianos (640px - 767px) */
+@media (max-width: 767px) {
+    /* Header responsive */
+    .navbar {
+        padding: 10px 5%;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .logo-img {
+        height: 32px;
+        margin-left: 10px;
+    }
+
+    .airline-name {
+        font-size: 1rem;
+    }
+
+    .nav-links {
+        gap: 15px;
+        margin-left: 0;
+        flex-wrap: wrap;
+        justify-content: center;
+        width: 100%;
+    }
+
+    .nav-links a {
+        font-size: 0.75rem;
+        white-space: normal;
+    }
+
+    /* Hero section */
+    .hero {
+        height: 400px;
+        padding: 0 5%;
+        background-size: cover;
+        background-position: center;
+    }
+
+    .hero-content {
+        max-width: 100%;
+    }
+
+    .label {
+        font-size: 12px;
+        margin-bottom: 15px;
+    }
+
+    .main-title {
+        font-size: 24px;
+        margin-bottom: 15px;
+    }
+
+    .line {
+        width: 80px;
+        height: 2px;
+        margin-bottom: 15px;
+    }
+
+    .description {
+        font-size: 13px;
+        margin-bottom: 20px;
+    }
+
+    .form-container {
+        max-width: 100%;
+        gap: 12px;
+    }
+
+    .input-field {
+        padding: 12px 16px;
+        font-size: 13px;
+        border-radius: 10px;
+    }
+
+    .btn-buscar {
+        padding: 12px;
+        font-size: 0.9rem;
+        border-radius: 10px;
+    }
+
+    /* Footer */
+    .footer {
+        padding: 25px 5%;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .footer h4 {
+        font-size: 0.95rem;
+    }
+
+    .footer li {
+        font-size: 0.8rem;
+    }
+}
+
+/* Móviles pequeños (hasta 639px) */
+@media (max-width: 639px) {
+    /* Header */
+    .navbar {
+        padding: 8px 3%;
+        gap: 10px;
+    }
+
+    .logo {
+        gap: 8px;
+    }
+
+    .logo-img {
+        height: 28px;
+        margin-left: 5px;
+    }
+
+    .airline-name {
+        font-size: 0.9rem;
+    }
+
+    .nav-links {
+        gap: 8px;
+        padding: 0;
+        font-size: 0.65rem;
+    }
+
+    .nav-links a {
+        font-size: 0.6rem;
+        padding: 0 3px;
+    }
+
+    /* Hero section */
+    .hero {
+        height: 350px;
+        padding: 0 3%;
+        background-attachment: scroll;
+    }
+
+    .hero-content {
+        max-width: 100%;
+    }
+
+    .label {
+        font-size: 11px;
+        margin-bottom: 12px;
+        letter-spacing: 0;
+    }
+
+    .main-title {
+        font-size: 20px;
+        margin-bottom: 12px;
+        line-height: 1.2;
+    }
+
+    .line {
+        width: 60px;
+        height: 2px;
+        margin-bottom: 12px;
+    }
+
+    .description {
+        font-size: 12px;
+        line-height: 1.4;
+        margin-bottom: 15px;
+    }
+
+    /* Form */
+    .form-container {
+        max-width: 100%;
+        gap: 10px;
+    }
+
+    .input-field {
+        padding: 10px 12px;
+        font-size: 12px;
+        border-radius: 8px;
+        height: auto;
+        min-height: 36px;
+    }
+
+    .input-field:focus {
+        border-color: #8C1C4C;
+    }
+
+    .btn-buscar {
+        padding: 10px;
+        font-size: 0.85rem;
+        border-radius: 8px;
+        min-height: 36px;
+    }
+
+    /* Feedback message */
+    .feedback-msg {
+        margin-top: 15px;
+        font-size: 12px;
+        min-height: 18px;
+    }
+
+    .error-text,
+    .success-text,
+    .loading-text {
+        font-size: 12px;
+    }
+
+    /* Footer */
+    .footer {
+        padding: 20px 3%;
+        font-size: 0.75rem;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .footer h4 {
+        font-size: 0.9rem;
+        margin-bottom: 8px;
+    }
+
+    .footer li {
+        font-size: 0.75rem;
+        margin-bottom: 5px;
+    }
+
+    .social-icons {
+        gap: 6px;
+        margin-top: 8px;
+    }
+
+    .icon-box {
+        width: 30px;
+        height: 30px;
+        font-size: 0.75rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .navbar {
+        padding: 6px 2%;
+        gap: 5px;
+    }
+
+    .logo-img {
+        height: 24px;
+        margin-left: 2px;
+    }
+
+    .airline-name {
+        font-size: 0.8rem;
+    }
+
+    .nav-links {
+        gap: 5px;
+    }
+
+    .nav-links a {
+        font-size: 0.55rem;
+    }
+
+    .hero {
+        height: 300px;
+        padding: 0 2%;
+    }
+
+    .main-title {
+        font-size: 18px;
+    }
+
+    .label {
+        font-size: 10px;
+    }
+
+    .description {
+        font-size: 11px;
+    }
+
+    .input-field {
+        padding: 8px 10px;
+        font-size: 11px;
+    }
+
+    .btn-buscar {
+        font-size: 0.8rem;
+    }
+
+    .footer {
+        padding: 15px 2%;
+    }
+
+    .footer h4 {
+        font-size: 0.85rem;
+    }
+
+    .footer li {
+        font-size: 0.7rem;
+    }
+}
